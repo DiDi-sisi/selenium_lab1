@@ -7,8 +7,7 @@ BASE_URL = "https://the-internet.herokuapp.com"
 
 
 
-def test_successful_login(browser):
-    """Успешный вход с верными данными"""
+def test_successful_login(browser): 
     page = LoginPage(browser)
     page.open(f"{BASE_URL}/login")
     page.login("tomsmith", "SuperSecretPassword!")
@@ -16,15 +15,13 @@ def test_successful_login(browser):
     assert "You logged into a secure area!" in page.get_flash_message()
 
 def test_invalid_password(browser):
-    """Вход с неверным паролем (проверка текста сообщения)"""
-    page = LoginPage(browser)
+        page = LoginPage(browser)
     page.open(f"{BASE_URL}/login")
     page.login("tomsmith", "WrongPassword")
     
     assert "Your password is invalid!" in page.get_flash_message()
 
 def test_empty_fields(browser):
-    """Вход с пустыми полями"""
     page = LoginPage(browser)
     page.open(f"{BASE_URL}/login")
     page.login("", "")
@@ -32,7 +29,6 @@ def test_empty_fields(browser):
     assert "Your username is invalid!" in page.get_flash_message()
 
 def test_logout(browser):
-    """Выход из системы (Logout)"""
     page = LoginPage(browser)
     page.open(f"{BASE_URL}/login")
     page.login("tomsmith", "SuperSecretPassword!")
@@ -44,7 +40,6 @@ def test_logout(browser):
 
 
 def test_check_first_checkbox(browser):
-    """Установка первого чекбокса"""
     page = CheckboxesPage(browser)
     page.open(f"{BASE_URL}/checkboxes")
     
@@ -52,7 +47,6 @@ def test_check_first_checkbox(browser):
     assert page.is_first_checkbox_selected() is True
 
 def test_uncheck_first_checkbox(browser):
-    """Снятие первого чекбокса"""
     page = CheckboxesPage(browser)
     page.open(f"{BASE_URL}/checkboxes")
     
@@ -66,7 +60,6 @@ def test_uncheck_first_checkbox(browser):
 
 
 def test_add_element(browser):
-    """Добавление элемента кнопкой Add Element"""
     page = AddRemovePage(browser)
     page.open(f"{BASE_URL}/add_remove_elements/")
     
@@ -76,7 +69,6 @@ def test_add_element(browser):
     assert page.get_delete_buttons_count() == 1
 
 def test_delete_element(browser):
-    """Удаление элемента кнопкой Delete"""
     page = AddRemovePage(browser)
     page.open(f"{BASE_URL}/add_remove_elements/")
     
@@ -86,7 +78,6 @@ def test_delete_element(browser):
     assert page.get_delete_buttons_count() == 0
 
 def test_add_multiple_elements(browser):
-    """Проверка количества добавленных элементов"""
     page = AddRemovePage(browser)
     page.open(f"{BASE_URL}/add_remove_elements/")
     
